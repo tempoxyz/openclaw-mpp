@@ -37,3 +37,8 @@ overrides:
   'zod@>=4.0.0 <4.6.6': '4.6.7'
   'body-parser@>=2.0.0 <2.4.0': '2.4.0'
   'ip-address@<=10.7.3': '10.7.4'
+  # viem (latest 2.58.8) and the dev-only OpenClaw host both pin an affected ws
+  # release. Remove each override when that parent requires a patched version
+  # (GHSA-37g9-w4hg-h9qr).
+  'openclaw>ws@>=8.0.0 <8.23.0': '8.23.0'
+  'viem>ws@>=8.0.0 <8.23.0': '8.23.0'
