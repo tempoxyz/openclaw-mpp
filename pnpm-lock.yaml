@@ -30,17 +30,17 @@ importers:
   .:
     dependencies:
       accounts:
-        specifier: ^0.21.1
-        version: 0.21.1(@modelcontextprotocol/sdk@1.32.0(zod@4.6.7))(express@5.3.0)(typescript@6.0.3)(viem@2.58.0)
+        specifier: ^1.6.20261126052847
+        version: 1.6.20261126052847(mppx@0.22.1)(typescript@6.0.3)(viem@2.58.6)(zod@4.6.7)
       mppx:
-        specifier: ^0.20.1
-        version: 0.20.1(@modelcontextprotocol/sdk@1.32.0(zod@4.6.7))(express@5.3.0)(hono@4.13.19)(typescript@6.0.3)(viem@2.58.0)
+        specifier: ^0.22.1
+        version: 0.22.1(@modelcontextprotocol/sdk@1.32.0(zod@4.6.7))(express@5.3.0)(hono@4.13.19)(typescript@6.0.3)(viem@2.58.6)
       typebox:
         specifier: ^1.4.7
         version: 1.4.7
       viem:
         specifier: ^2.58.0
-        version: 2.58.0(mppx@0.20.1)(typescript@6.0.3)(zod@4.6.7)
+        version: 2.58.6(mppx@0.22.1)(typescript@6.0.3)(zod@4.6.7)
     devDependencies:
       '@changesets/cli':
         specifier: ^3.0.3
@@ -277,10 +277,6 @@ packages:
     resolution: {integrity: sha512-2I0gnIVPtfnMw9ee9h1dJG7tp81+8Ob3OJb3Mv37rx5L40/b0i7djjCVvGOVqc9AEIQyvyu1i6ypKdFw8R8gQw==}
     engines: {node: ^14.21.3 || >=16}
 
-  '@noble/ciphers@2.2.0':
-    resolution: {integrity: sha512-Z6pjIZ/8IJcCGzb2S/0Px5J81yij85xASuk1teLNeg75bfT07MV3a/O2Mtn1I2se43k3lkVEcFaR10N4cgQcZA==}
-    engines: {node: '>= 20.19.0'}
-
   '@noble/curves@1.9.1':
     resolution: {integrity: sha512-k11yZxZg+t+gWvBbIswW0yoJlu8cHOC7dhunwOzoWH/mXGBiYyR4YY6hAEK/3EUs4UpB8la1RfdRpeGsFHkWsA==}
     engines: {node: ^14.21.3 || >=16}
@@ -288,10 +284,6 @@ packages:
   '@noble/hashes@1.8.0':
     resolution: {integrity: sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==}
     engines: {node: ^14.21.3 || >=16}
-
-  '@noble/hashes@2.2.0':
-    resolution: {integrity: sha512-IYqDGiTXab6FniAgnSdZwgWbomxpy9FtYvLKs7wCUs2a8RkITG+DFGO1DM9cr+E3/RgADRpFjrKVaJ1z6sjtEg==}
-    engines: {node: '>= 20.19.0'}
 
   '@openclaw/ai@2026.7.1-2':
     resolution: {integrity: sha512-st+NH0cxlQqdbEur//yYqM7WlYBjeEBnop3cztJTSCONKjv6LNoGguI9cH65asZG94FdM/39z857isRGPnZvEw==}
@@ -503,8 +495,8 @@ packages:
       zod:
         optional: true
 
-  abitype@1.2.4:
-    resolution: {integrity: sha512-dpKH+N27vRjarMVTFFkeY445VTKftzGWpL0FiT7xmVmzQRKazZexzC5uHG0f6XKsVLAuUlndnbGau6lRejClxg==}
+  abitype@1.3.0:
+    resolution: {integrity: sha512-fk6Te+bojIFrMvMZrnOO+SxCB+RUksTGOzq/60ZRvs1L+BVzvi2bqt9L3W/17ZLdZsyM1FuYf65P5nlmoiH1Bg==}
     peerDependencies:
       typescript: '>=5.0.4'
       zod: 4.6.7
@@ -522,23 +514,19 @@ packages:
     resolution: {integrity: sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng==}
     engines: {node: '>= 0.6'}
 
-  accounts@0.21.1:
-    resolution: {integrity: sha512-YnVQMh9WDF3n26xcMgs7fK4KTrK0ffwkA0bMYW5eYSfECL+KWtElgQTCjdRVFWPFbphse8bor0eiYgGEKDndjg==}
+  accounts@1.6.20261126052847:
+    resolution: {integrity: sha512-AMN+stBtKJdOnNsbHW86iAmM89A7EG9EQCjR7SltfHMoUtmn6GQU15ZR8h2OugIbg8Ly2d0VwOE+14r+vOXplg==}
     peerDependencies:
-      '@privy-io/react-auth': '>=3.25.0'
-      '@react-native-async-storage/async-storage': ^3.0.2
-      '@wagmi/core': '>=3.4.3'
-      expo-secure-store: ^55.0.12
-      expo-web-browser: ^55.0.13
+      '@playwright/test': '>=1.43'
+      '@wagmi/core': ^3.6.7
+      expo-secure-store: '>=14'
+      expo-web-browser: '>=14'
+      mppx: 0.20.1
       react: '>=18'
-      react-native-mmkv: ^4.3.1
-      react-native-nitro-modules: ^0.35.9
-      viem: '>=2.57.12'
-      wagmi: '>=0.0.0'
+      react-native-get-random-values: '>=1'
+      viem: ^2.58.6
     peerDependenciesMeta:
-      '@privy-io/react-auth':
-        optional: true
-      '@react-native-async-storage/async-storage':
+      '@playwright/test':
         optional: true
       '@wagmi/core':
         optional: true
@@ -548,13 +536,7 @@ packages:
         optional: true
       react:
         optional: true
-      react-native-mmkv:
-        optional: true
-      react-native-nitro-modules:
-        optional: true
-      viem:
-        optional: true
-      wagmi:
+      react-native-get-random-values:
         optional: true
 
   agent-base@7.1.4:
@@ -996,9 +978,6 @@ packages:
     resolution: {integrity: sha512-IKXpvIzjnC9XTAUbVBcMfGS0EPaIXtW6v+zr+RRp+hqULEpo0owZax6wyRwPOJbWbzjYspQwusTsfVr0ifh4uQ==}
     engines: {node: '>=0.10.0'}
 
-  idb-keyval@6.3.0:
-    resolution: {integrity: sha512-um+2dgAWmYsu615EXpWVwSmapJhON0G43t3Ka/EVaohzPQXSMqKEqeDK/oIW3Ow+BXaF2PvSc+oBTFp793A5Ow==}
-
   ieee754@1.2.1:
     resolution: {integrity: sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==}
 
@@ -1048,8 +1027,11 @@ packages:
   jju@1.4.0:
     resolution: {integrity: sha512-8wb9Yw966OSxApiCt0K3yNJL8pnNeIv+OEq2YMidz4FKP6nonSRoOXc80iXY4JaN2FC11B9qsNmDsm+ZOfMROA==}
 
-  jose@6.2.3:
-    resolution: {integrity: sha512-YYVDInQKFJfR/xa3ojUTl8c2KoTwiL1R5Wg9YCydwH0x0B9grbzlg5HC7mMjCtUJjbQ/YnGEZIhI5tCgfTb4Hw==}
+  jose@6.2.17:
+    resolution: {integrity: sha512-wOuK9V1yujQFH5S0ZWmLcDZN7+IKh9bUCC2ZPCf2HDlol3WWHy+PPyNjEI75FXRLMp3vDKQcupP59xhVU95hcg==}
+
+  jose@6.2.18:
+    resolution: {integrity: sha512-doV4thUwgkrycJH4yLeqwTGIIZphHl+pk7CPReuMIhYhncmgzdko85MaCG4YQFTxqMFr1/oEH32tZuKKovcDEg==}
 
   json-bigint@1.0.0:
     resolution: {integrity: sha512-SiPv/8VpZuWbvLSMtTDU8hEfrZWg/mH/nV/b4o0CYbSxu1UIQPLdwKOCIyLQX+VIPO5vrLX3i8qtqFyhdPSUSQ==}
@@ -1157,21 +1139,14 @@ packages:
     resolution: {integrity: sha512-KZxYo1BUkWD2TVFLr0MQoM8vUUigWD3LlD83a/75BqC+4qE0Hb1Vo5v1FgcfaNXvfXzr+5EhQ6ing/CaBijTlw==}
     engines: {node: '>= 18'}
 
-  mipd@0.0.7:
-    resolution: {integrity: sha512-aAPZPNDQ3uMTdKbuO2YmAw2TxLHO0moa4YKAyETM/DTj5FloZo+a+8tU+iv4GmW+sOxKLSRwcSFuczk+Cpt6fg==}
-    peerDependencies:
-      typescript: '>=5.0.4'
-    peerDependenciesMeta:
-      typescript:
-        optional: true
-
-  mppx@0.20.1:
-    resolution: {integrity: sha512-qn1gC2cEwxuEw4g2rJEhb+41LOteq0ZzNuNT5HhXz/haFOSPpTIJc/0YjT1ACRLtqW4uMu8NplkKBv/aYeqQnw==}
+  mppx@0.22.1:
+    resolution: {integrity: sha512-sn1d2VaVChNrYsgovSty3F8MAofD+TdB5nvMKuobNbMaTIPqOr1QLKQQAf0qAR2xmSS2sprTqMG1rBuEJdyhlA==}
     hasBin: true
     peerDependencies:
       '@modelcontextprotocol/sdk': 1.32.0
       '@stripe/agent-identity': '>=0.3.0'
       '@x402/core': '>=2.22.0'
+      '@x402/evm': '>=2.22.0'
       '@x402/express': '>=2.22.0'
       '@x402/hono': '>=2.22.0'
       '@x402/mcp': '>=2.22.0'
@@ -1187,6 +1162,8 @@ packages:
       '@stripe/agent-identity':
         optional: true
       '@x402/core':
+        optional: true
+      '@x402/evm':
         optional: true
       '@x402/express':
         optional: true
@@ -1285,14 +1262,6 @@ packages:
     engines: {node: '>=22.22.3 <23 || >=24.15.0 <25 || >=25.9.0'}
     hasBin: true
 
-  ox@0.14.45:
-    resolution: {integrity: sha512-jpsQ+p0JZh9mKCxxzxz0d5qFHZZg2/O9xW18IpEC/dNXXPVqmDJ0c//9RMz0CILkbSGPA42+cbU0fC/ghwJ03w==}
-    peerDependencies:
-      typescript: '>=5.4.0'
-    peerDependenciesMeta:
-      typescript:
-        optional: true
-
   ox@0.14.65:
     resolution: {integrity: sha512-K7oj+jvEP4Gf78ZOYuWAWzKEX/g5z7p6ukj84gdbFnezmFSt6SpprEp9tH5tymXsywSqRdeqk+8JL4+9o0Schw==}
     peerDependencies:
@@ -1303,14 +1272,6 @@ packages:
 
   ox@0.14.67:
     resolution: {integrity: sha512-6v6UlwgsmiyTujZp0aVDuN8uIBAtl/QZadBADFRZ2zp1+CM9TqDzd+rPKJ5PYvWPlCvz8JvoO9dTr42+1PhBhA==}
-    peerDependencies:
-      typescript: '>=5.4.0'
-    peerDependenciesMeta:
-      typescript:
-        optional: true
-
-  ox@0.14.68:
-    resolution: {integrity: sha512-p3ZJI3OkhjB5tsvhmwgI6tOQO5nP/iX5cxmcvLPnkrEAXa9AeTHrhQbDJBQf1iIuZHlRqtLEzt4hYodIhCLHww==}
     peerDependencies:
       typescript: '>=5.4.0'
     peerDependenciesMeta:
@@ -1669,8 +1630,8 @@ packages:
     resolution: {integrity: sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==}
     engines: {node: '>= 0.8'}
 
-  viem@2.58.0:
-    resolution: {integrity: sha512-oBGZGy6VptLmAATtEua71a7FzCXT5y74dQoeDP8EDHmBsWhQ34rXeHKz6tHeciKWnJ3zBT1u8sby8tAtg0gouA==}
+  viem@2.58.6:
+    resolution: {integrity: sha512-dBxl7nsHrENzD3HR/wOeeH2NcfXSwoEibTSZKJR7kcQOyqIDa50O27H2JU2ZMAQqS1QrEojaYCy6dLWIsdb9cA==}
     peerDependencies:
       mppx: '>=0.17.0'
       typescript: '>=5.0.4'
@@ -1678,17 +1639,6 @@ packages:
       mppx:
         optional: true
       typescript:
-        optional: true
-
-  wata@0.4.2:
-    resolution: {integrity: sha512-L85dp75tWUZXnJMCWz7GZSlfGjdgHUmnSHulEa/40BI5OvcCEBqnLugaOpnkidErG3TDKPGTZ6NjDM8ek57Ajg==}
-    peerDependencies:
-      expo-crypto: '*'
-      react: '>=18'
-    peerDependenciesMeta:
-      expo-crypto:
-        optional: true
-      react:
         optional: true
 
   web-push@3.6.7:
@@ -1702,9 +1652,6 @@ packages:
 
   web-tree-sitter@0.26.10:
     resolution: {integrity: sha512-vengBGYS7FpAerkR3o04oBL4L8MkVmjawK50AFBu7v0HZBkmF9ZavPGKoXLSSmRhp7T/YgsJ7joAS3yAxHPEqQ==}
-
-  webauthx@0.1.2:
-    resolution: {integrity: sha512-J0H9/BOW/aRtWa/rKsGjf1+YQ5xkfgycTT455fsHyqG4+hYJ5dPDrNcIXrjGnjBKGru/qxY75m68iHg27rHoUg==}
 
   webidl-conversions@3.0.1:
     resolution: {integrity: sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ==}
@@ -1742,6 +1689,9 @@ packages:
         optional: true
       utf-8-validate:
         optional: true
+
+  xstate@5.33.4:
+    resolution: {integrity: sha512-eGNMu3BNqU0Z85P+ouYG5OCZqIABU+QsW6vUieFt9p9gOGs3C+BL10Exg7XdRPSXPQKlP6XoYpYf93r9VmW8mQ==}
 
   y18n@4.0.3:
     resolution: {integrity: sha512-JKhqTOwSrqNA1NY5lSztJ1GrBiUodLMmIZuLiDaMRJ+itFd+ABVE8XBjOvIWL+rSqNDC74LCSFmlb/U4UZ4hJQ==}
@@ -1782,24 +1732,6 @@ packages:
 
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
-
-  zustand@5.0.14:
-    resolution: {integrity: sha512-/8tAspM5LMPr28b3fwLYrtdj77ECpfZviaP75CMTnwO8ISyaE4GDIG/9rDDYq/cH9D2Xw2A2RXglLInmVBQB/g==}
-    engines: {node: '>=12.20.0'}
-    peerDependencies:
-      '@types/react': '>=18.0.0'
-      immer: '>=9.0.6'
-      react: '>=18.0.0'
-      use-sync-external-store: '>=1.2.0'
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-      immer:
-        optional: true
-      react:
-        optional: true
-      use-sync-external-store:
-        optional: true
 
 snapshots:
 
@@ -2062,7 +1994,7 @@ snapshots:
       express: 5.3.0
       express-rate-limit: 8.5.2(express@5.3.0)
       hono: 4.13.19
-      jose: 6.2.3
+      jose: 6.2.18
       json-schema-typed: 8.0.2
       pkce-challenge: 5.0.1
       raw-body: 3.0.2
@@ -2075,15 +2007,11 @@ snapshots:
 
   '@noble/ciphers@1.3.0': {}
 
-  '@noble/ciphers@2.2.0': {}
-
   '@noble/curves@1.9.1':
     dependencies:
       '@noble/hashes': 1.8.0
 
   '@noble/hashes@1.8.0': {}
-
-  '@noble/hashes@2.2.0': {}
 
   '@openclaw/ai@2026.7.1-2(@modelcontextprotocol/sdk@1.32.0(zod@4.6.7))(ws@8.23.0)(zod@4.6.7)':
     dependencies:
@@ -2232,7 +2160,7 @@ snapshots:
       typescript: 6.0.3
       zod: 4.6.7
 
-  abitype@1.2.4(typescript@6.0.3)(zod@4.6.7):
+  abitype@1.3.0(typescript@6.0.3)(zod@4.6.7):
     optionalDependencies:
       typescript: 6.0.3
       zod: 4.6.7
@@ -2246,36 +2174,16 @@ snapshots:
       mime-types: 3.0.2
       negotiator: 1.0.0
 
-  accounts@0.21.1(@modelcontextprotocol/sdk@1.32.0(zod@4.6.7))(express@5.3.0)(typescript@6.0.3)(viem@2.58.0):
+  accounts@1.6.20261126052847(mppx@0.22.1)(typescript@6.0.3)(viem@2.58.6)(zod@4.6.7):
     dependencies:
-      hono: 4.13.19
-      idb-keyval: 6.3.0
-      jose: 6.2.3
-      mipd: 0.0.7(typescript@6.0.3)
-      mppx: 0.20.1(@modelcontextprotocol/sdk@1.32.0(zod@4.6.7))(express@5.3.0)(hono@4.13.19)(typescript@6.0.3)(viem@2.58.0)
-      ox: 0.14.68(typescript@6.0.3)(zod@4.6.7)
-      wata: 0.4.2(typescript@6.0.3)
-      webauthx: 0.1.2(typescript@6.0.3)(zod@4.6.7)
-      zod: 4.6.7
-      zustand: 5.0.14
-    optionalDependencies:
-      viem: 2.58.0(mppx@0.20.1)(typescript@6.0.3)(zod@4.6.7)
+      jose: 6.2.17
+      mppx: 0.22.1(@modelcontextprotocol/sdk@1.32.0(zod@4.6.7))(express@5.3.0)(hono@4.13.19)(typescript@6.0.3)(viem@2.58.6)
+      ox: 0.14.67(typescript@6.0.3)(zod@4.6.7)
+      viem: 2.58.6(mppx@0.22.1)(typescript@6.0.3)(zod@4.6.7)
+      xstate: 5.33.4
     transitivePeerDependencies:
-      - '@modelcontextprotocol/sdk'
-      - '@stripe/agent-identity'
-      - '@types/react'
-      - '@x402/core'
-      - '@x402/express'
-      - '@x402/hono'
-      - '@x402/mcp'
-      - '@x402/next'
-      - elysia
-      - expo-crypto
-      - express
-      - immer
-      - next
       - typescript
-      - use-sync-external-store
+      - zod
 
   agent-base@7.1.4: {}
 
@@ -2750,8 +2658,6 @@ snapshots:
     dependencies:
       safer-buffer: 2.1.2
 
-  idb-keyval@6.3.0: {}
-
   ieee754@1.2.1: {}
 
   ignore@7.0.5: {}
@@ -2782,7 +2688,9 @@ snapshots:
 
   jju@1.4.0: {}
 
-  jose@6.2.3: {}
+  jose@6.2.17: {}
+
+  jose@6.2.18: {}
 
   json-bigint@1.0.0:
     dependencies:
@@ -2883,15 +2791,11 @@ snapshots:
     dependencies:
       minipass: 7.1.3
 
-  mipd@0.0.7(typescript@6.0.3):
-    optionalDependencies:
-      typescript: 6.0.3
-
-  mppx@0.20.1(@modelcontextprotocol/sdk@1.32.0(zod@4.6.7))(express@5.3.0)(hono@4.13.19)(typescript@6.0.3)(viem@2.58.0):
+  mppx@0.22.1(@modelcontextprotocol/sdk@1.32.0(zod@4.6.7))(express@5.3.0)(hono@4.13.19)(typescript@6.0.3)(viem@2.58.6):
     dependencies:
       ox: 0.14.65(typescript@6.0.3)(zod@4.6.7)
       structured-headers: 2.1.0
-      viem: 2.58.0(mppx@0.20.1)(typescript@6.0.3)(zod@4.6.7)
+      viem: 2.58.6(mppx@0.22.1)(typescript@6.0.3)(zod@4.6.7)
       zod: 4.6.7
     optionalDependencies:
       '@modelcontextprotocol/sdk': 1.32.0(zod@4.6.7)
@@ -3024,21 +2928,6 @@ snapshots:
       - tree-sitter
       - utf-8-validate
 
-  ox@0.14.45(typescript@6.0.3)(zod@4.6.7):
-    dependencies:
-      '@adraffy/ens-normalize': 1.11.1
-      '@noble/ciphers': 1.3.0
-      '@noble/curves': 1.9.1
-      '@noble/hashes': 1.8.0
-      '@scure/bip32': 1.7.0
-      '@scure/bip39': 1.6.0
-      abitype: 1.2.4(typescript@6.0.3)(zod@4.6.7)
-      eventemitter3: 5.0.1
-    optionalDependencies:
-      typescript: 6.0.3
-    transitivePeerDependencies:
-      - zod
-
   ox@0.14.65(typescript@6.0.3)(zod@4.6.7):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
@@ -3047,7 +2936,7 @@ snapshots:
       '@noble/hashes': 1.8.0
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      abitype: 1.2.4(typescript@6.0.3)(zod@4.6.7)
+      abitype: 1.3.0(typescript@6.0.3)(zod@4.6.7)
       eventemitter3: 5.0.1
     optionalDependencies:
       typescript: 6.0.3
@@ -3062,22 +2951,7 @@ snapshots:
       '@noble/hashes': 1.8.0
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      abitype: 1.2.4(typescript@6.0.3)(zod@4.6.7)
-      eventemitter3: 5.0.1
-    optionalDependencies:
-      typescript: 6.0.3
-    transitivePeerDependencies:
-      - zod
-
-  ox@0.14.68(typescript@6.0.3)(zod@4.6.7):
-    dependencies:
-      '@adraffy/ens-normalize': 1.11.1
-      '@noble/ciphers': 1.3.0
-      '@noble/curves': 1.9.1
-      '@noble/hashes': 1.8.0
-      '@scure/bip32': 1.7.0
-      '@scure/bip39': 1.6.0
-      abitype: 1.2.4(typescript@6.0.3)(zod@4.6.7)
+      abitype: 1.2.3(typescript@6.0.3)(zod@4.6.7)
       eventemitter3: 5.0.1
     optionalDependencies:
       typescript: 6.0.3
@@ -3434,7 +3308,7 @@ snapshots:
 
   vary@1.1.2: {}
 
-  viem@2.58.0(mppx@0.20.1)(typescript@6.0.3)(zod@4.6.7):
+  viem@2.58.6(mppx@0.22.1)(typescript@6.0.3)(zod@4.6.7):
     dependencies:
       '@noble/curves': 1.9.1
       '@noble/hashes': 1.8.0
@@ -3445,23 +3319,12 @@ snapshots:
       ox: 0.14.67(typescript@6.0.3)(zod@4.6.7)
       ws: 8.23.0
     optionalDependencies:
-      mppx: 0.20.1(@modelcontextprotocol/sdk@1.32.0(zod@4.6.7))(express@5.3.0)(hono@4.13.19)(typescript@6.0.3)(viem@2.58.0)
+      mppx: 0.22.1(@modelcontextprotocol/sdk@1.32.0(zod@4.6.7))(express@5.3.0)(hono@4.13.19)(typescript@6.0.3)(viem@2.58.6)
       typescript: 6.0.3
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
       - zod
-
-  wata@0.4.2(typescript@6.0.3):
-    dependencies:
-      '@hono/node-server': 2.1.6(hono@4.13.19)
-      '@noble/ciphers': 2.2.0
-      '@noble/hashes': 2.2.0
-      hono: 4.13.19
-      ox: 0.14.45(typescript@6.0.3)(zod@4.6.7)
-      zod: 4.6.7
-    transitivePeerDependencies:
-      - typescript
 
   web-push@3.6.7:
     dependencies:
@@ -3476,13 +3339,6 @@ snapshots:
   web-streams-polyfill@3.3.3: {}
 
   web-tree-sitter@0.26.10: {}
-
-  webauthx@0.1.2(typescript@6.0.3)(zod@4.6.7):
-    dependencies:
-      ox: 0.14.45(typescript@6.0.3)(zod@4.6.7)
-    transitivePeerDependencies:
-      - typescript
-      - zod
 
   webidl-conversions@3.0.1: {}
 
@@ -3512,6 +3368,8 @@ snapshots:
   wrappy@1.0.2: {}
 
   ws@8.23.0: {}
+
+  xstate@5.33.4: {}
 
   y18n@4.0.3: {}
 
@@ -3557,5 +3415,3 @@ snapshots:
       zod: 4.6.7
 
   zod@4.6.7: {}
-
-  zustand@5.0.14: {}
