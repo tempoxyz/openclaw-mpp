@@ -123,19 +123,23 @@ test('mpp_fetch streams response body updates', async () => {
   })
   const encoder = new TextEncoder()
   let finish
-  globalThis.fetch = mock.fn(async () =>
-    new Response(
+  let fetchSignal
+  globalThis.fetch = mock.fn(async (_input, init) => {
+    fetchSignal = init?.signal
+    return new Response(
       new ReadableStream({
         start(controller) {
           controller.enqueue(encoder.encode('first'))
           finish = () => {
             controller.enqueue(encoder.encode(' second'))
+            assert.notEqual(fetchSignal?.aborted, true)
             controller.close()
           }
         },
       }),
       { headers: { 'content-type': 'text/event-stream' } },
-    ))
+    )
+  })
   const updates = []
   let resolveFirstUpdate
   const firstUpdate = new Promise((resolve) => {
@@ -154,6 +158,7 @@ test('mpp_fetch streams response body updates', async () => {
   const partial = await firstUpdate
 
   assert.equal(partial.details.body, 'first')
+  assert.notEqual(fetchSignal?.aborted, true)
   finish()
 
   const result = await execution
@@ -161,7 +166,7 @@ test('mpp_fetch streams response body updates', async () => {
   assert.equal(updates.at(-1).details.body, 'first second')
 })
 
-test('mpp_fetch leaves stream lifetime to the caller', async () => {
+test('mpp_fetch propagates caller cancellation to the stream', { timeout: 5000 }, async () => {
   let mppFetch
   plugin.register({
     pluginConfig: { enabled: false },
@@ -171,14 +176,23 @@ test('mpp_fetch leaves stream lifetime to the caller', async () => {
     },
     registrationMode: 'tools',
   })
+  const caller = new AbortController()
+  const reason = new Error('caller stopped the stream')
   let fetchSignal
   globalThis.fetch = mock.fn(async (_input, init) => {
     fetchSignal = init?.signal
-    return new Response('stream complete')
+    assert.equal(fetchSignal.aborted, false)
+    return new Response(new ReadableStream({
+      start(controller) {
+        fetchSignal.addEventListener('abort', () => controller.error(fetchSignal.reason))
+        caller.abort(reason)
+      },
+    }))
   })
 
-  const result = await mppFetch.execute('call', { url: 'https://1.1.1.1/events' })
-
-  assert.equal(result.details.body, 'stream complete')
-  assert.equal(fetchSignal, undefined)
+  // OpenClaw can wrap the signal. Test cancellation rather than object identity.
+  await assert.rejects(
+    mppFetch.execute('call', { url: 'https://1.1.1.1/events' }, caller.signal),
+    (error) => error === reason,
+  )
 })
