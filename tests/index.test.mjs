@@ -123,19 +123,23 @@ test('mpp_fetch streams response body updates', async () => {
   })
   const encoder = new TextEncoder()
   let finish
-  globalThis.fetch = mock.fn(async () =>
-    new Response(
+  let fetchSignal
+  globalThis.fetch = mock.fn(async (_input, init) => {
+    fetchSignal = init?.signal
+    return new Response(
       new ReadableStream({
         start(controller) {
           controller.enqueue(encoder.encode('first'))
           finish = () => {
             controller.enqueue(encoder.encode(' second'))
+            assert.notEqual(fetchSignal?.aborted, true)
             controller.close()
           }
         },
       }),
       { headers: { 'content-type': 'text/event-stream' } },
-    ))
+    )
+  })
   const updates = []
   let resolveFirstUpdate
   const firstUpdate = new Promise((resolve) => {
@@ -154,6 +158,7 @@ test('mpp_fetch streams response body updates', async () => {
   const partial = await firstUpdate
 
   assert.equal(partial.details.body, 'first')
+  assert.notEqual(fetchSignal?.aborted, true)
   finish()
 
   const result = await execution
